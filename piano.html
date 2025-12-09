@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Piano de Klebson</title>
+<style>
+  body { margin:0; background:#111; color:#fff; text-align:center; font-family:Arial; }
+  h1 { margin-top:20px; }
+  .piano { display:flex; justify-content:center; margin-top:30px; }
+  .key {
+    width:60px; height:200px; background:white; border:2px solid #000;
+    margin:2px; cursor:pointer; transition:0.1s;
+  }
+  .key:active { background:#ccc; transform:scale(0.95); }
+</style>
+</head>
+<body>
+<h1>🎹 Piano de Klebson</h1>
+<div class="piano">
+  <div class="key" onclick="playSound('C4')"></div>
+  <div class="key" onclick="playSound('D4')"></div>
+  <div class="key" onclick="playSound('E4')"></div>
+  <div class="key" onclick="playSound('F4')"></div>
+  <div class="key" onclick="playSound('G4')"></div>
+  <div class="key" onclick="playSound('A4')"></div>
+  <div class="key" onclick="playSound('B4')"></div>
+</div>
+<script>
+function playSound(note) {
+  let audio = new Audio("https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/acoustic_grand_piano-mp3/" + note + ".mp3");
+  audio.play();
+}
+</script>
+</body>
+</html>
